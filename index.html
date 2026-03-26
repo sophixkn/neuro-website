@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroRecovery — Post-Stroke Rehabilitation</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ONBOARDING -->
+  <div id="onboarding" class="onboarding">
+    <div class="onboarding-card">
+      <div class="onboarding-logo">🧠</div>
+      <h1>NeuroRecovery</h1>
+      <p class="onboarding-tagline">Your personalised post-stroke rehabilitation companion</p>
+      <div class="pillars-preview">
+        <div class="pillar-item"><span>🧠</span><strong>Brain</strong><small>Cognitive games</small></div>
+        <div class="pillar-item"><span>🏃</span><strong>Movement</strong><small>Guided exercises</small></div>
+        <div class="pillar-item"><span>🥗</span><strong>Nutrition</strong><small>Brain-healthy meals</small></div>
+      </div>
+      <div class="onboarding-form">
+        <label for="user-name-input">What's your first name?</label>
+        <input type="text" id="user-name-input" placeholder="e.g. Sophie" maxlength="30" />
+        <button class="btn-primary" onclick="App.completeOnboarding()">Begin My Recovery →</button>
+      </div>
+      <p class="disclaimer">⚕️ Always follow your physician's guidance. This app supports — not replaces — professional care.</p>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app" class="app-container hidden">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <span class="brand-icon">🧠</span>
+        <span class="brand-name">NeuroRecovery</span>
+      </div>
+      <div class="header-right">
+        <div class="streak-badge" id="streak-badge">
+          <span>🔥</span>
+          <span id="streak-count">0</span>
+          <span class="streak-label">day streak</span>
+        </div>
+        <div class="user-greeting">
+          <span id="time-greeting">Hello</span>, <strong id="user-display-name">there</strong> 👋
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="app-nav">
+      <button class="nav-btn active" data-tab="dashboard" onclick="App.showTab('dashboard')">
+        <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+      </button>
+      <button class="nav-btn" data-tab="brain" onclick="App.showTab('brain')">
+        <span class="nav-icon">🧠</span><span class="nav-label">Brain</span>
+      </button>
+      <button class="nav-btn" data-tab="movement" onclick="App.showTab('movement')">
+        <span class="nav-icon">🏃</span><span class="nav-label">Movement</span>
+      </button>
+      <button class="nav-btn" data-tab="nutrition" onclick="App.showTab('nutrition')">
+        <span class="nav-icon">🥗</span><span class="nav-label">Nutrition</span>
+      </button>
+      <button class="nav-btn" data-tab="progress" onclick="App.showTab('progress')">
+        <span class="nav-icon">📊</span><span class="nav-label">Progress</span>
+      </button>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="tab-content">
+
+      <!-- ═══════════════════════════════════════
+           DASHBOARD
+      ═══════════════════════════════════════ -->
+      <section id="tab-dashboard" class="tab active">
+
+        <div class="section-hero">
+          <div>
+            <h2>Today's Recovery Plan</h2>
+            <p id="today-date" class="today-date"></p>
+          </div>
+          <div class="hero-art">🌟</div>
+        </div>
+
+        <!-- Daily Progress Bar -->
+        <div class="daily-progress-card">
+          <div class="progress-header">
+            <span class="progress-label">Daily Progress</span>
+            <span id="daily-pct" class="progress-pct">0%</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar">
+              <div class="progress-fill" id="daily-progress-fill" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="progress-sub">
+            <span id="tasks-done">0</span> of 3 sessions complete today
+          </div>
+        </div>
+
+        <!-- Today's Three Sessions -->
+        <h3 class="section-subtitle">Your 3 Sessions for Today</h3>
+        <div class="sessions-grid" id="sessions-grid"></div>
+
+        <!-- Daily Tip -->
+        <div class="daily-tip" id="daily-tip"></div>
+
+        <!-- Stats Row -->
+        <h3 class="section-subtitle">This Week at a Glance</h3>
+        <div class="stats-row">
+          <div class="stat-card brain-stat">
+            <div class="stat-icon">🧠</div>
+            <div class="stat-num" id="stat-brain">—</div>
+            <div class="stat-label">Brain Score</div>
+          </div>
+          <div class="stat-card move-stat">
+            <div class="stat-icon">🏃</div>
+            <div class="stat-num" id="stat-sessions">0</div>
+            <div class="stat-label">Sessions Done</div>
+          </div>
+          <div class="stat-card streak-stat">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-num" id="stat-streak">0</div>
+            <div class="stat-label">Day Streak</div>
+          </div>
+        </div>
+
+        <!-- Science Section -->
+        <h3 class="section-subtitle">Why This Works</h3>
+        <div class="science-cards">
+          <div class="science-card">
+            <div class="science-icon">🔬</div>
+            <h4>Neuroplasticity</h4>
+            <p>Your brain continuously forms new neural connections through repetitive, challenging practice — even years after stroke.</p>
+          </div>
+          <div class="science-card">
+            <div class="science-icon">🫀</div>
+            <h4>Exercise &amp; BDNF</h4>
+            <p>Aerobic exercise releases Brain-Derived Neurotrophic Factor — your brain's own "growth hormone" for neuron repair.</p>
+          </div>
+          <div class="science-card">
+            <div class="science-icon">🐟</div>
+            <h4>Anti-Inflammatory Nutrition</h4>
+            <p>Omega-3 fatty acids and antioxidants reduce neuroinflammation and accelerate myelin sheath recovery.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           BRAIN TRAINING
+      ═══════════════════════════════════════ -->
+      <section id="tab-brain" class="tab">
+
+        <div class="section-hero brain-hero">
+          <div>
+            <h2>Brain Training</h2>
+            <p>Daily cognitive exercises to rebuild neural pathways</p>
+          </div>
+          <div class="hero-art">🧩</div>
+        </div>
+
+        <!-- Game Selector -->
+        <div class="game-selector">
+          <button class="game-btn active" data-game="memory" onclick="Games.showGame('memory')">
+            <span>🃏</span> Memory
+          </button>
+          <button class="game-btn" data-game="attention" onclick="Games.showGame('attention')">
+            <span>🎯</span> Attention
+          </button>
+          <button class="game-btn" data-game="math" onclick="Games.showGame('math')">
+            <span>🔢</span> Math
+          </button>
+          <button class="game-btn" data-game="words" onclick="Games.showGame('words')">
+            <span>💬</span> Words
+          </button>
+          <button class="game-btn" data-game="reaction" onclick="Games.showGame('reaction')">
+            <span>⚡</span> Reaction
+          </button>
+        </div>
+
+        <!-- ── MEMORY GAME ── -->
+        <div id="game-memory" class="game-panel active">
+          <div class="game-header">
+            <div class="game-title-row">
+              <h3>🃏 Memory Match</h3>
+              <div class="game-badge">Episodic Memory</div>
+            </div>
+            <p>Find all matching pairs. Trains short-term memory and concentration.</p>
+            <div class="game-meta">
+              <span class="meta-item">Moves: <strong id="mem-moves">0</strong></span>
+              <span class="meta-item">Pairs: <strong id="mem-pairs">0</strong>/8</span>
+              <span class="meta-item">Time: <strong id="mem-timer">0:00</strong></span>
+            </div>
+          </div>
+          <div id="memory-board" class="memory-board"></div>
+          <div class="game-actions">
+            <button class="btn-primary" onclick="Games.resetMemory()">🔄 New Game</button>
+          </div>
+          <div id="mem-result" class="game-result hidden"></div>
+        </div>
+
+        <!-- ── ATTENTION GAME ── -->
+        <div id="game-attention" class="game-panel">
+          <div class="game-header">
+            <div class="game-title-row">
+              <h3>🎯 Attention Spotlight</h3>
+              <div class="game-badge">Selective Attention</div>
+            </div>
+            <p>Tap the <strong>star ⭐</strong> as quickly as possible while ignoring distractors.</p>
+            <div class="game-meta">
+              <span class="meta-item">Score: <strong id="att-score">0</strong></span>
+              <span class="meta-item">Time: <strong id="att-timer">30</strong>s</span>
+              <span class="meta-item">Hits: <strong id="att-hits">0</strong></span>
+            </div>
+          </div>
+          <div id="attention-board" class="attention-board">
+            <div class="att-placeholder">Press Start to begin</div>
+          </div>
+          <div class="game-actions">
+            <button class="btn-primary" id="att-start-btn" onclick="Games.startAttention()">▶ Start Game</button>
+          </div>
+          <div id="att-result" class="game-result hidden"></div>
+        </div>
+
+        <!-- ── MATH GAME ── -->
+        <div id="game-math" class="game-panel">
+          <div class="game-header">
+            <div class="game-title-row">
+              <h3>🔢 Math Boost</h3>
+              <div class="game-badge">Executive Function</div>
+            </div>
+            <p>Solve simple arithmetic as fast as you can. Trains working memory and processing speed.</p>
+            <div class="game-meta">
+              <span class="meta-item">Score: <strong id="math-score">0</strong></span>
+              <span class="meta-item">Time: <strong id="math-timer">60</strong>s</span>
+              <span class="meta-item">Streak: <strong id="math-streak">0</strong>🔥</span>
+            </div>
+          </div>
+          <div class="math-board">
+            <div id="math-question" class="math-question">Press Start to begin</div>
+            <div class="math-options" id="math-options"></div>
+          </div>
+          <div class="game-actions">
+            <button class="btn-primary" id="math-start-btn" onclick="Games.startMath()">▶ Start Game</button>
+          </div>
+          <div id="math-result" class="game-result hidden"></div>
+        </div>
+
+        <!-- ── WORDS GAME ── -->
+        <div id="game-words" class="game-panel">
+          <div class="game-header">
+            <div class="game-title-row">
+              <h3>💬 Word Association</h3>
+              <div class="game-badge">Semantic Memory</div>
+            </div>
+            <p>Pick the word most closely related to the prompt. Trains language and semantic memory.</p>
+            <div class="game-meta">
+              <span class="meta-item">Score: <strong id="word-score">0</strong></span>
+              <span class="meta-item">Question: <strong id="word-q">0</strong>/10</span>
+            </div>
+          </div>
+          <div class="word-board">
+            <div id="word-question" class="word-question">Press Start to begin</div>
+            <div class="word-options" id="word-options"></div>
+          </div>
+          <div class="game-actions">
+            <button class="btn-primary" id="word-start-btn" onclick="Games.startWords()">▶ Start Game</button>
+          </div>
+          <div id="word-result" class="game-result hidden"></div>
+        </div>
+
+        <!-- ── REACTION GAME ── -->
+        <div id="game-reaction" class="game-panel">
+          <div class="game-header">
+            <div class="game-title-row">
+              <h3>⚡ Reaction Time</h3>
+              <div class="game-badge">Processing Speed</div>
+            </div>
+            <p>Tap the circle the moment it turns green. Trains reaction speed and motor coordination.</p>
+            <div class="game-meta">
+              <span class="meta-item">Avg: <strong id="react-avg">—</strong>ms</span>
+              <span class="meta-item">Best: <strong id="react-best">—</strong>ms</span>
+              <span class="meta-item">Round: <strong id="react-round">0</strong>/5</span>
+            </div>
+          </div>
+          <div class="reaction-board">
+            <div id="reaction-target" class="reaction-target waiting" onclick="Games.reactTap()">
+              <span id="reaction-text">Press Start</span>
+            </div>
+          </div>
+          <div class="game-actions">
+            <button class="btn-primary" id="react-start-btn" onclick="Games.startReaction()">▶ Start Game</button>
+          </div>
+          <div id="react-result" class="game-result hidden"></div>
+        </div>
+
+        <!-- Brain Tips -->
+        <div class="brain-tips-section">
+          <h3 class="section-subtitle">The Science of Brain Training</h3>
+          <div class="tips-grid">
+            <div class="tip-card">
+              <span class="tip-icon">🔄</span>
+              <h4>Repetition Builds Pathways</h4>
+              <p>Consistent practice strengthens synaptic connections through long-term potentiation</p>
+            </div>
+            <div class="tip-card">
+              <span class="tip-icon">📈</span>
+              <h4>Progressive Challenge</h4>
+              <p>Slightly difficult tasks generate more BDNF and stronger neural growth than easy ones</p>
+            </div>
+            <div class="tip-card">
+              <span class="tip-icon">😴</span>
+              <h4>Sleep Consolidates Learning</h4>
+              <p>Your brain replays and cements today's practice during deep sleep — aim for 7–8 hours</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           MOVEMENT
+      ═══════════════════════════════════════ -->
+      <section id="tab-movement" class="tab">
+
+        <div class="section-hero movement-hero">
+          <div>
+            <h2>Movement Therapy</h2>
+            <p>Evidence-based exercises to rebuild strength &amp; coordination</p>
+          </div>
+          <div class="hero-art">🏃</div>
+        </div>
+
+        <div class="exercise-categories">
+          <button class="cat-btn active" data-cat="gentle" onclick="Movement.showCategory('gentle')">🌱 Gentle</button>
+          <button class="cat-btn" data-cat="aerobic" onclick="Movement.showCategory('aerobic')">❤️ Aerobic</button>
+          <button class="cat-btn" data-cat="balance" onclick="Movement.showCategory('balance')">⚖️ Balance</button>
+          <button class="cat-btn" data-cat="fine-motor" onclick="Movement.showCategory('fine-motor')">✋ Fine Motor</button>
+          <button class="cat-btn" data-cat="stretching" onclick="Movement.showCategory('stretching')">🧘 Stretching</button>
+        </div>
+
+        <div id="exercise-list" class="exercise-list"></div>
+
+        <!-- Exercise Modal -->
+        <div id="exercise-modal" class="modal-overlay hidden" onclick="Movement.closeModalOutside(event)">
+          <div class="modal-card">
+            <button class="modal-close" onclick="Movement.closeModal()">✕</button>
+            <div class="modal-icon" id="modal-ex-icon"></div>
+            <h3 id="modal-ex-name"></h3>
+            <p id="modal-ex-desc"></p>
+            <div class="modal-details">
+              <span id="modal-ex-sets"></span>
+              <span id="modal-ex-duration"></span>
+            </div>
+            <div class="timer-section">
+              <div class="timer-display" id="timer-display">0:00</div>
+              <div class="timer-controls">
+                <button class="btn-secondary" onclick="Movement.resetTimer()">Reset</button>
+                <button class="btn-primary" id="timer-btn" onclick="Movement.toggleTimer()">▶ Start</button>
+              </div>
+            </div>
+            <button class="btn-complete" onclick="Movement.markComplete()">✓ Mark as Complete</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           NUTRITION
+      ═══════════════════════════════════════ -->
+      <section id="tab-nutrition" class="tab">
+
+        <div class="section-hero nutrition-hero">
+          <div>
+            <h2>Brain Nutrition</h2>
+            <p>Fuel your recovery with the Mediterranean approach</p>
+          </div>
+          <div class="hero-art">🥗</div>
+        </div>
+
+        <div class="nutrition-subtabs">
+          <button class="nutr-btn active" data-nutr="today" onclick="Nutrition.showSection('today')">Today's Plan</button>
+          <button class="nutr-btn" data-nutr="foods" onclick="Nutrition.showSection('foods')">Brain Foods</button>
+          <button class="nutr-btn" data-nutr="weekly" onclick="Nutrition.showSection('weekly')">Weekly Menu</button>
+          <button class="nutr-btn" data-nutr="hydration" onclick="Nutrition.showSection('hydration')">Hydration</button>
+        </div>
+
+        <!-- Today's Meals -->
+        <div id="nutr-today" class="nutr-section active">
+          <div id="todays-meals"></div>
+        </div>
+
+        <!-- Brain Foods -->
+        <div id="nutr-foods" class="nutr-section hidden">
+          <div id="brain-foods-list"></div>
+        </div>
+
+        <!-- Weekly Menu -->
+        <div id="nutr-weekly" class="nutr-section hidden">
+          <div id="weekly-menu"></div>
+        </div>
+
+        <!-- Hydration -->
+        <div id="nutr-hydration" class="nutr-section hidden">
+          <div class="hydration-tracker">
+            <h3>Daily Hydration Tracker</h3>
+            <p>Aim for <strong>8 glasses (2L)</strong> per day. Water keeps the brain operating at full capacity.</p>
+            <div class="water-glasses" id="water-glasses"></div>
+            <p id="hydration-status" class="hydration-status">0 / 8 glasses today</p>
+            <button class="btn-secondary" onclick="Nutrition.resetHydration()">Reset</button>
+            <div class="hydration-science">
+              <h4>Why Hydration Matters for Brain Recovery</h4>
+              <ul>
+                <li>The brain is ~75% water — even mild dehydration impairs cognition by up to 20%</li>
+                <li>Proper hydration supports the glymphatic system, which clears brain waste during sleep</li>
+                <li>Green tea (1–2 cups/day) provides L-theanine which promotes calm alertness</li>
+                <li>Limit caffeine to 2 cups/day and avoid alcohol during active recovery</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           PROGRESS
+      ═══════════════════════════════════════ -->
+      <section id="tab-progress" class="tab">
+
+        <div class="section-hero progress-hero">
+          <div>
+            <h2>Your Progress</h2>
+            <p>Track your recovery journey over time</p>
+          </div>
+          <div class="hero-art">📊</div>
+        </div>
+
+        <!-- Big Stats -->
+        <div class="progress-bigs">
+          <div class="big-stat">
+            <div class="big-num" id="prog-streak">0</div>
+            <div class="big-label">🔥 Day Streak</div>
+          </div>
+          <div class="big-stat">
+            <div class="big-num" id="prog-total">0</div>
+            <div class="big-label">✅ Total Sessions</div>
+          </div>
+          <div class="big-stat">
+            <div class="big-num" id="prog-score">—</div>
+            <div class="big-label">🧠 Best Brain Score</div>
+          </div>
+        </div>
+
+        <!-- Week Chart -->
+        <h3 class="section-subtitle">Last 7 Days Activity</h3>
+        <div class="week-chart" id="week-chart"></div>
+
+        <!-- Game Scores -->
+        <h3 class="section-subtitle">Brain Game High Scores</h3>
+        <div class="scores-table" id="scores-table"></div>
+
+        <!-- Achievements -->
+        <h3 class="section-subtitle">Achievements</h3>
+        <div class="achievements-grid" id="achievements"></div>
+
+        <!-- Reset -->
+        <div class="reset-zone">
+          <button class="btn-danger" onclick="App.confirmReset()">🗑 Reset All Progress</button>
+          <p class="reset-note">This will clear all saved data and start fresh.</p>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>⚕️ NeuroRecovery is a supportive wellness tool, not a medical device. Always follow your physician's guidance and rehabilitation team's recommendations.</p>
+    </footer>
+
+  </div><!-- /app -->
+
+  <script src="js/data.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
